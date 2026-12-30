@@ -99,8 +99,10 @@ function hasNewerBotCommand(comments, currentCommentId, allowedActors) {
 }
 
 async function handleCommand({ github, context, core }) {
-  const workflow = fs.readFileSync(path.join(__dirname, '../workflows/blossom-ci.yml'), 'utf8');
-  const allowedActors = parseAllowedActors(workflow);
+  const blossomWorkflow = path.join(__dirname, '../workflows/blossom-ci.yml');
+  const allowedActors = fs.existsSync(blossomWorkflow)
+    ? parseAllowedActors(fs.readFileSync(blossomWorkflow, 'utf8'))
+    : ['EmmaQiaoCh'];
   if (!isAllowedActor(allowedActors, context.actor)) {
     core.notice(`Ignoring bot command from unauthorized actor ${context.actor}.`);
     return;

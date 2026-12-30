@@ -89,7 +89,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     if: |
-      github.repository == 'NVIDIA/TensorRT-LLM' &&
+      github.repository == 'EmmaQiaoCh/TensorRT-LLM' &&
       github.run_attempt == 1 &&
       github.event.issue.pull_request != null &&
       github.event.sender.type != 'Bot' &&
